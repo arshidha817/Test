@@ -14,7 +14,7 @@ class Node {
         }
 };
 
-static int idx = -1;
+int idx = -1;
 
 Node* buildTree(vector<int> input){
     idx++;
