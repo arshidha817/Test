@@ -1,0 +1,45 @@
+//Leetcode ques 1669. Merge In Between Linked Lists
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* mergeInBetween(ListNode* list1, int a, int b, ListNode* list2) {
+        ListNode dummy(0);
+        dummy.next = list1;
+        ListNode* prev = &dummy;
+        ListNode* curr = NULL;
+        ListNode* forw = NULL;
+        for(int i = 0; i<=b;i++){
+            if(i<a){
+                prev = prev->next;
+            }
+            else if(i==a){
+                curr = prev->next;
+                forw = curr->next;
+            }
+            if(i>a && i<=b){
+                curr = curr->next;
+                forw = curr->next;
+            }
+        }
+
+        ListNode* temp = list2;
+        prev->next = temp;
+
+        while(temp ->next != NULL){
+            temp = temp->next;
+        }
+        temp->next = forw;
+        
+        return dummy.next;
+    }
+};
